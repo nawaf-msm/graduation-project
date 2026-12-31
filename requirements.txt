@@ -1,7 +1,12 @@
-# Dependencies evidenced by imports in src/a.py and src/b.py.
-# Versions were not recorded in the original archive, so these are intentionally unpinned.
+# Runtime dependencies evidenced by the recovered programs.
+# Original versions were not recorded. No exact pin is claimed as tested here:
+# the verification environment had NumPy 1.26.4 and SciPy 1.11.4, but did not
+# have OpenCV, Dlib, or face_recognition installed, so a full native install/run
+# could not be verified. Pin versions only after a successful target-machine run.
 opencv-python
 dlib
 face-recognition
 numpy
+
+# Only needed to run the preserved originals in src/original/ unchanged.
 scipy
