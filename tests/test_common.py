@@ -6,7 +6,7 @@ from common import *
 class CommonTests(unittest.TestCase):
     def test_paths_are_root_relative(self):
         self.assertEqual(project_path("models","yolov4.cfg").name,"yolov4.cfg")
-        self.assertEqual(project_path("models").parent.name,"graduation-project-phase2")
+        self.assertEqual(project_path("models").parent,project_path())
     def test_missing_model_error(self):
         with self.assertRaises(FileNotFoundError): require_files([project_path("models","missing.dat")])
     def test_sorted_images_and_pairing_no_drift(self):
