@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture diagram: AI-powered monitoring system for remote examinations</title>
+  <desc id="desc">A webcam feeds two local Python prototypes. Program A checks identity, mouth opening, head pose, motion and texture. Program B runs YOLOv4 person and phone detection plus landmark checks. Both draw on-screen warnings. External model files and private reference images stay local and are not committed.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .panelA { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+      .panelB { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; }
+      .panelFiles { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .warn { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; }
+      .h { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 400 16px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .pt { font: 700 19px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .t { font: 600 16px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .s { font: 400 13.5px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .line { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #d97706; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="760"/>
+  <text class="h" x="600" y="46" text-anchor="middle">AI-Powered Monitoring System for Remote Examinations</text>
+  <text class="sub" x="600" y="74" text-anchor="middle">Team graduation project — two complementary local prototypes (architecture diagram, not a screenshot)</text>
+
+  <!-- Webcam -->
+  <rect class="box" x="470" y="98" width="260" height="64" rx="10"/>
+  <text class="t" x="600" y="124" text-anchor="middle">Webcam (index 0)</text>
+  <text class="s" x="600" y="146" text-anchor="middle">live frames, processed locally</text>
+
+  <path class="line" d="M 520 162 L 300 196"/>
+  <path class="line" d="M 680 162 L 900 196"/>
+
+  <!-- Program A -->
+  <rect class="panelA" x="40" y="198" width="520" height="330" rx="14"/>
+  <text class="pt" x="300" y="230" text-anchor="middle">Program A — src/a.py</text>
+  <text class="s" x="300" y="252" text-anchor="middle">Identity &amp; behaviour monitoring</text>
+
+  <rect class="box" x="70" y="268" width="215" height="58" rx="8"/>
+  <text class="t" x="177" y="292" text-anchor="middle">Dlib face detector</text>
+  <text class="s" x="177" y="313" text-anchor="middle">68-point landmarks</text>
+
+  <rect class="box" x="315" y="268" width="215" height="58" rx="8"/>
+  <text class="t" x="422" y="292" text-anchor="middle">Identity check</text>
+  <text class="s" x="422" y="313" text-anchor="middle">face_recognition encodings</text>
+
+  <rect class="box" x="70" y="342" width="215" height="58" rx="8"/>
+  <text class="t" x="177" y="366" text-anchor="middle">Mouth-open check</text>
+  <text class="s" x="177" y="387" text-anchor="middle">lip-landmark distance</text>
+
+  <rect class="box" x="315" y="342" width="215" height="58" rx="8"/>
+  <text class="t" x="422" y="366" text-anchor="middle">Head pose</text>
+  <text class="s" x="422" y="387" text-anchor="middle">solvePnP yaw / pitch / roll</text>
+
+  <rect class="box" x="70" y="416" width="215" height="58" rx="8"/>
+  <text class="t" x="177" y="440" text-anchor="middle">Motion detection</text>
+  <text class="s" x="177" y="461" text-anchor="middle">frame difference, 90-frame buffer</text>
+
+  <rect class="box" x="315" y="416" width="215" height="58" rx="8"/>
+  <text class="t" x="422" y="440" text-anchor="middle">Texture heuristic</text>
+  <text class="s" x="422" y="461" text-anchor="middle">Laplacian variance</text>
+
+  <text class="s" x="300" y="508" text-anchor="middle">No face · mouth open · direction changed · unknown student</text>
+
+  <!-- Program B -->
+  <rect class="panelB" x="640" y="198" width="520" height="330" rx="14"/>
+  <text class="pt" x="900" y="230" text-anchor="middle">Program B — src/b.py</text>
+  <text class="s" x="900" y="252" text-anchor="middle">Object &amp; landmark monitoring</text>
+
+  <rect class="box" x="670" y="268" width="215" height="58" rx="8"/>
+  <text class="t" x="777" y="292" text-anchor="middle">YOLOv4 detection</text>
+  <text class="s" x="777" y="313" text-anchor="middle">OpenCV DNN, 416×416</text>
+
+  <rect class="box" x="915" y="268" width="215" height="58" rx="8"/>
+  <text class="t" x="1022" y="292" text-anchor="middle">NMS + counting</text>
+  <text class="s" x="1022" y="313" text-anchor="middle">person / cell phone</text>
+
+  <rect class="box" x="670" y="342" width="215" height="58" rx="8"/>
+  <text class="t" x="777" y="366" text-anchor="middle">Dlib face detector</text>
+  <text class="s" x="777" y="387" text-anchor="middle">68-point landmarks</text>
+
+  <rect class="box" x="915" y="342" width="215" height="58" rx="8"/>
+  <text class="t" x="1022" y="366" text-anchor="middle">Mouth + head pose</text>
+  <text class="s" x="1022" y="387" text-anchor="middle">same landmark checks as A</text>
+
+  <rect class="box" x="670" y="416" width="460" height="58" rx="8"/>
+  <text class="t" x="900" y="440" text-anchor="middle">Backend selection</text>
+  <text class="s" x="900" y="461" text-anchor="middle">CUDA when OpenCV reports a device, otherwise CPU fallback</text>
+
+  <text class="s" x="900" y="508" text-anchor="middle">More than one person · phone detected · no face · mouth / direction</text>
+
+  <!-- Shared helpers -->
+  <rect class="panel" x="330" y="548" width="540" height="56" rx="10"/>
+  <text class="t" x="600" y="572" text-anchor="middle">Shared helpers — src/common.py</text>
+  <text class="s" x="600" y="593" text-anchor="middle">repo-relative paths · original thresholds (EXAM_* overrides) · tested decisions</text>
+  <path class="line" d="M 300 528 L 460 548"/>
+  <path class="line" d="M 900 528 L 740 548"/>
+
+  <!-- Warnings -->
+  <rect class="warn" x="380" y="628" width="440" height="62" rx="10"/>
+  <text class="t" x="600" y="654" text-anchor="middle">Video window — on-screen warnings</text>
+  <text class="s" x="600" y="675" text-anchor="middle">no recording · no network · no storage in the audited code</text>
+  <path class="line" d="M 600 604 L 600 628"/>
+
+  <!-- Local files -->
+  <rect class="panelFiles" x="40" y="628" width="300" height="96" rx="10"/>
+  <text class="t" x="190" y="654" text-anchor="middle">Local files — not committed</text>
+  <text class="s" x="190" y="676" text-anchor="middle">shape predictor · yolov4.weights</text>
+  <text class="s" x="190" y="696" text-anchor="middle">reference faces + student names (private)</text>
+  <path class="dash" d="M 190 628 L 190 532"/>
+
+  <rect class="panelFiles" x="860" y="628" width="300" height="96" rx="10"/>
+  <text class="t" x="1010" y="654" text-anchor="middle">Preserved originals</text>
+  <text class="s" x="1010" y="676" text-anchor="middle">src/original/a.py · src/original/b.py</text>
+  <text class="s" x="1010" y="696" text-anchor="middle">exact recovered source, never edited</text>
+  <path class="dash" d="M 1010 628 L 1010 532"/>
+
+  <text class="s" x="600" y="724" text-anchor="middle">Prototype heuristics for human review — not proof of misconduct, not a production proctoring service.</text>
+</svg>
