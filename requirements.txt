@@ -1,6 +1,7 @@
-# Documented dependencies from the graduation-project report.
-# Original pinned versions were not recorded; verify against the recovered source before use.
+# Dependencies evidenced by imports in src/a.py and src/b.py.
+# Versions were not recorded in the original archive, so these are intentionally unpinned.
 opencv-python
 dlib
 face-recognition
 numpy
+scipy
