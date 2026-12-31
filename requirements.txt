@@ -1,0 +1,6 @@
+# Documented dependencies from the graduation-project report.
+# Original pinned versions were not recorded; verify against the recovered source before use.
+opencv-python
+dlib
+face-recognition
+numpy
